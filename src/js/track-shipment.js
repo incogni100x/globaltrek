@@ -214,7 +214,7 @@ function loadShipmentData(shipment) {
   
   // Update service (placeholder - not in schema)
   const serviceEl = document.getElementById('display-service');
-  if (serviceEl) serviceEl.textContent = 'N/A';
+  if (serviceEl) serviceEl.textContent = 'Premium';
   
   // Update package details
   const packageTypeEl = document.getElementById('display-package-type');
@@ -242,12 +242,12 @@ function loadShipmentData(shipment) {
   
   // Update service type (placeholder)
   const serviceTypeEl = document.getElementById('display-service-type');
-  if (serviceTypeEl) serviceTypeEl.textContent = 'N/A';
+  if (serviceTypeEl) serviceTypeEl.textContent = 'Air';
   
   // Update insurance status (placeholder)
   const insuranceStatusEl = document.getElementById('display-insurance-status');
   if (insuranceStatusEl) {
-    insuranceStatusEl.textContent = shipment.insurance_yen ? 'Included' : 'N/A';
+    insuranceStatusEl.textContent = 'Yes';
   }
   
   // Update payment information
