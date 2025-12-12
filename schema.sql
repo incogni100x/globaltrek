@@ -53,14 +53,14 @@ CREATE TABLE shipments (
   sender_email VARCHAR(255),
   sender_street VARCHAR(255) NOT NULL,
   sender_city VARCHAR(100) NOT NULL,
-  sender_country VARCHAR(10) NOT NULL,
+  sender_country VARCHAR(100) NOT NULL,
   
   -- Receiver Information
   receiver_name VARCHAR(255) NOT NULL,
   receiver_phone VARCHAR(50) NOT NULL,
   receiver_street VARCHAR(255) NOT NULL,
   receiver_city VARCHAR(100) NOT NULL,
-  receiver_country VARCHAR(10) NOT NULL,
+  receiver_country VARCHAR(100) NOT NULL,
   
   -- Package Details
   package_type package_type NOT NULL,
