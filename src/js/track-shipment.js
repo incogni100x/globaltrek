@@ -208,7 +208,7 @@ function loadShipmentData(shipment) {
   const packageEl = document.getElementById('display-package');
   if (packageEl) {
     const packageType = formatPackageType(shipment.package_type);
-    const weight = shipment.weight_kg ? `${shipment.weight_kg}kg` : '';
+    const weight = shipment.weight_kg ? `${shipment.weight_kg}g` : '';
     packageEl.textContent = packageType && weight ? `${packageType} (${weight})` : packageType || weight || 'N/A';
   }
   
@@ -223,7 +223,7 @@ function loadShipmentData(shipment) {
   const declaredValueEl = document.getElementById('display-declared-value');
   
   if (packageTypeEl) packageTypeEl.textContent = formatPackageType(shipment.package_type);
-  if (weightEl) weightEl.textContent = shipment.weight_kg ? `${shipment.weight_kg} kg` : 'N/A';
+  if (weightEl) weightEl.textContent = shipment.weight_kg ? `${shipment.weight_kg} g` : 'N/A';
   if (dimensionsEl) {
     const dims = [];
     if (shipment.length_cm) dims.push(`${shipment.length_cm}cm`);
