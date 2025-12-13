@@ -258,6 +258,9 @@ function loadShipmentData(shipment) {
   const taxPaymentStatusEl = document.getElementById('tax-payment-status-display');
   const taxRateEl = document.getElementById('tax-rate-display');
   const taxAmountEl = document.getElementById('tax-amount-display');
+  const taxCountryEl = document.getElementById('tax-country-display');
+  const brokerageFeeEl = document.getElementById('brokerage-fee-display');
+  const customsDutyAmountEl = document.getElementById('customs-duty-amount-display');
   
   if (taxPaymentStatusEl) {
     const status = formatTaxPaymentStatus(shipment.tax_payment_status);
@@ -265,6 +268,9 @@ function loadShipmentData(shipment) {
   }
   if (taxRateEl) taxRateEl.textContent = shipment.tax_rate ? `${shipment.tax_rate}%` : 'N/A';
   if (taxAmountEl) taxAmountEl.textContent = shipment.tax_amount ? `$${shipment.tax_amount}` : 'N/A';
+  if (taxCountryEl) taxCountryEl.textContent = shipment.tax_country || 'N/A';
+  if (brokerageFeeEl) brokerageFeeEl.textContent = shipment.brokerage_fee ? `$${shipment.brokerage_fee}` : 'N/A';
+  if (customsDutyAmountEl) customsDutyAmountEl.textContent = shipment.customs_duty_amount ? `$${shipment.customs_duty_amount}` : 'N/A';
 }
 
 // Load timeline data into the UI
@@ -403,10 +409,16 @@ function populateUpdateModal(shipment) {
   const taxPaymentStatus = document.getElementById('update-tax-payment-status');
   const taxRate = document.getElementById('update-tax-rate');
   const taxAmount = document.getElementById('update-tax-amount');
+  const taxCountry = document.getElementById('update-tax-country');
+  const brokerageFee = document.getElementById('update-brokerage-fee');
+  const customsDutyAmount = document.getElementById('update-customs-duty-amount');
   
   if (taxPaymentStatus) taxPaymentStatus.value = shipment.tax_payment_status || '';
   if (taxRate) taxRate.value = shipment.tax_rate || '';
   if (taxAmount) taxAmount.value = shipment.tax_amount || '';
+  if (taxCountry) taxCountry.value = shipment.tax_country || '';
+  if (brokerageFee) brokerageFee.value = shipment.brokerage_fee || '';
+  if (customsDutyAmount) customsDutyAmount.value = shipment.customs_duty_amount || '';
 }
 
 // Update shipment in database
@@ -515,6 +527,9 @@ async function handleShipmentUpdate(shipmentId, formData) {
       tax_payment_status: formData.tax_payment_status || null,
       tax_rate: formData.tax_rate ? parseFloat(formData.tax_rate) : null,
       tax_amount: formData.tax_amount ? parseFloat(formData.tax_amount) : null,
+      tax_country: formData.tax_country || null,
+      brokerage_fee: formData.brokerage_fee ? parseFloat(formData.brokerage_fee) : null,
+      customs_duty_amount: formData.customs_duty_amount ? parseFloat(formData.customs_duty_amount) : null,
     };
     
     // Add location and notes for timeline if status is being updated
@@ -664,6 +679,9 @@ function setupEventListeners() {
       const taxPaymentStatus = document.getElementById('update-tax-payment-status');
       const taxRate = document.getElementById('update-tax-rate');
       const taxAmount = document.getElementById('update-tax-amount');
+      const taxCountry = document.getElementById('update-tax-country');
+      const brokerageFee = document.getElementById('update-brokerage-fee');
+      const customsDutyAmount = document.getElementById('update-customs-duty-amount');
       
       if (!statusSelect) return;
       
@@ -687,6 +705,9 @@ function setupEventListeners() {
         tax_payment_status: taxPaymentStatus ? taxPaymentStatus.value : '',
         tax_rate: taxRate ? taxRate.value : '',
         tax_amount: taxAmount ? taxAmount.value : '',
+        tax_country: taxCountry ? taxCountry.value : '',
+        brokerage_fee: brokerageFee ? brokerageFee.value : '',
+        customs_duty_amount: customsDutyAmount ? customsDutyAmount.value : '',
       };
       
       // Disable button and show loading

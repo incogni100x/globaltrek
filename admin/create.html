@@ -1147,6 +1147,73 @@
                             />
                           </div>
                         </div>
+
+                        <div>
+                          <label for="tax-country" class="block text-sm font-medium text-gray-700">
+                            Tax Country
+                          </label>
+                          <div class="mt-1">
+                            <select
+                              id="tax-country"
+                              name="tax-country"
+                              class="shadow-sm focus:ring-primary focus:border-primary block w-full sm:text-sm border-gray-300 rounded-md py-2.5 px-3"
+                            >
+                              <option value="">Select country</option>
+                              <option value="United States">United States</option>
+                              <option value="United Kingdom">United Kingdom</option>
+                              <option value="Canada">Canada</option>
+                              <option value="Australia">Australia</option>
+                              <option value="Germany">Germany</option>
+                              <option value="France">France</option>
+                              <option value="Japan">Japan</option>
+                              <option value="China">China</option>
+                              <option value="India">India</option>
+                              <option value="Brazil">Brazil</option>
+                              <option value="Mexico">Mexico</option>
+                              <option value="Other">Other</option>
+                            </select>
+                          </div>
+                        </div>
+
+                        <div>
+                          <label for="brokerage-fee" class="block text-sm font-medium text-gray-700">
+                            Brokerage Fee
+                          </label>
+                          <div class="mt-1 relative rounded-md shadow-sm">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                              <span class="text-gray-500 sm:text-sm">$</span>
+                            </div>
+                            <input
+                              type="number"
+                              id="brokerage-fee"
+                              name="brokerage-fee"
+                              min="0"
+                              step="0.01"
+                              placeholder="0.00"
+                              class="focus:ring-primary focus:border-primary block w-full pl-7 pr-12 sm:text-sm border-gray-300 rounded-md py-2.5"
+                            />
+                          </div>
+                        </div>
+
+                        <div>
+                          <label for="customs-duty-amount" class="block text-sm font-medium text-gray-700">
+                            Customs Duty Amount
+                          </label>
+                          <div class="mt-1 relative rounded-md shadow-sm">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                              <span class="text-gray-500 sm:text-sm">$</span>
+                            </div>
+                            <input
+                              type="number"
+                              id="customs-duty-amount"
+                              name="customs-duty-amount"
+                              min="0"
+                              step="0.01"
+                              placeholder="0.00"
+                              class="focus:ring-primary focus:border-primary block w-full pl-7 pr-12 sm:text-sm border-gray-300 rounded-md py-2.5"
+                            />
+                          </div>
+                        </div>
                       </div>
                     </div>
                   </div>

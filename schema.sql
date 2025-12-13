@@ -96,7 +96,10 @@ CREATE TABLE shipments (
   -- Tax Payment Information
   tax_payment_status tax_payment_status,
   tax_rate DECIMAL(5, 2),
-  tax_amount DECIMAL(12, 2)
+  tax_amount DECIMAL(12, 2),
+  tax_country VARCHAR(100),
+  brokerage_fee DECIMAL(12, 2),
+  customs_duty_amount DECIMAL(12, 2)
 );
 
 -- Create index on tracking_id for fast lookups

@@ -402,6 +402,18 @@
                     <h4 class="text-sm font-medium text-gray-500">Tax Amount</h4>
                     <p id="tax-amount-display" class="mt-1 text-sm text-gray-900">N/A</p>
                   </div>
+                  <div>
+                    <h4 class="text-sm font-medium text-gray-500">Tax Country</h4>
+                    <p id="tax-country-display" class="mt-1 text-sm text-gray-900">N/A</p>
+                  </div>
+                  <div>
+                    <h4 class="text-sm font-medium text-gray-500">Brokerage Fee</h4>
+                    <p id="brokerage-fee-display" class="mt-1 text-sm text-gray-900">N/A</p>
+                  </div>
+                  <div>
+                    <h4 class="text-sm font-medium text-gray-500">Customs Duty Amount</h4>
+                    <p id="customs-duty-amount-display" class="mt-1 text-sm text-gray-900">N/A</p>
+                  </div>
                 </div>
               </div>
             </div>
@@ -704,6 +716,55 @@
                     <input
                       type="number"
                       id="update-tax-amount"
+                      step="0.01"
+                      min="0"
+                      class="mt-1 focus:ring-primary focus:border-primary block w-full shadow-sm sm:text-sm border-gray-300 rounded-md py-2.5 px-3"
+                      placeholder="0.00"
+                    />
+                  </div>
+                  <div>
+                    <label for="update-tax-country" class="block text-sm font-medium text-gray-700">
+                      Tax Country
+                    </label>
+                    <select
+                      id="update-tax-country"
+                      class="mt-1 block w-full pl-3 pr-10 py-2.5 text-base border-gray-300 focus:outline-none focus:ring-primary focus:border-primary sm:text-sm rounded-md"
+                    >
+                      <option value="">Select country</option>
+                      <option value="United States">United States</option>
+                      <option value="United Kingdom">United Kingdom</option>
+                      <option value="Canada">Canada</option>
+                      <option value="Australia">Australia</option>
+                      <option value="Germany">Germany</option>
+                      <option value="France">France</option>
+                      <option value="Japan">Japan</option>
+                      <option value="China">China</option>
+                      <option value="India">India</option>
+                      <option value="Brazil">Brazil</option>
+                      <option value="Mexico">Mexico</option>
+                      <option value="Other">Other</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="update-brokerage-fee" class="block text-sm font-medium text-gray-700">
+                      Brokerage Fee ($)
+                    </label>
+                    <input
+                      type="number"
+                      id="update-brokerage-fee"
+                      step="0.01"
+                      min="0"
+                      class="mt-1 focus:ring-primary focus:border-primary block w-full shadow-sm sm:text-sm border-gray-300 rounded-md py-2.5 px-3"
+                      placeholder="0.00"
+                    />
+                  </div>
+                  <div>
+                    <label for="update-customs-duty-amount" class="block text-sm font-medium text-gray-700">
+                      Customs Duty Amount ($)
+                    </label>
+                    <input
+                      type="number"
+                      id="update-customs-duty-amount"
                       step="0.01"
                       min="0"
                       class="mt-1 focus:ring-primary focus:border-primary block w-full shadow-sm sm:text-sm border-gray-300 rounded-md py-2.5 px-3"

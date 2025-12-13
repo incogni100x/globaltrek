@@ -299,6 +299,9 @@ function loadShipmentData(shipment) {
   const taxPaymentStatusEl = document.getElementById('display-tax-payment-status');
   const taxRateEl = document.getElementById('display-tax-rate');
   const taxAmountEl = document.getElementById('display-tax-amount');
+  const taxCountryEl = document.getElementById('display-tax-country');
+  const brokerageFeeEl = document.getElementById('display-brokerage-fee');
+  const customsDutyAmountEl = document.getElementById('display-customs-duty-amount');
   
   if (taxPaymentStatusEl) {
     const status = formatTaxPaymentStatus(shipment.tax_payment_status);
@@ -306,6 +309,9 @@ function loadShipmentData(shipment) {
   }
   if (taxRateEl) taxRateEl.textContent = shipment.tax_rate ? `${shipment.tax_rate}%` : 'N/A';
   if (taxAmountEl) taxAmountEl.textContent = shipment.tax_amount ? `$${shipment.tax_amount}` : 'N/A';
+  if (taxCountryEl) taxCountryEl.textContent = shipment.tax_country || 'N/A';
+  if (brokerageFeeEl) brokerageFeeEl.textContent = shipment.brokerage_fee ? `$${shipment.brokerage_fee}` : 'N/A';
+  if (customsDutyAmountEl) customsDutyAmountEl.textContent = shipment.customs_duty_amount ? `$${shipment.customs_duty_amount}` : 'N/A';
   
   // Update progress bar and steps
   const progressInfo = getProgressInfo(shipment.status);

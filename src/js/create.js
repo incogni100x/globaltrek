@@ -66,6 +66,9 @@ function collectFormData() {
     tax_payment_status: getFormValue('tax-payment-status') || null,
     tax_rate: getFormNumberValue('tax-rate'),
     tax_amount: getFormNumberValue('tax-amount'),
+    tax_country: getFormValue('tax-country') || null,
+    brokerage_fee: getFormNumberValue('brokerage-fee'),
+    customs_duty_amount: getFormNumberValue('customs-duty-amount'),
   };
   
   return formData;
