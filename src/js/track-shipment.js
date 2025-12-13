@@ -67,6 +67,12 @@ function formatClearanceStatus(status) {
     .join(' ');
 }
 
+// Format tax payment status
+function formatTaxPaymentStatus(status) {
+  if (!status) return 'N/A';
+  return status.charAt(0).toUpperCase() + status.slice(1);
+}
+
 // Calculate progress percentage and completed steps based on status
 function getProgressInfo(status) {
   const statusOrder = {
@@ -288,6 +294,18 @@ function loadShipmentData(shipment) {
   }
   if (declarationNumberEl) declarationNumberEl.textContent = shipment.declaration_number || 'N/A';
   if (clearanceNotesEl) clearanceNotesEl.textContent = shipment.clearance_notes || 'N/A';
+  
+  // Update tax payment information
+  const taxPaymentStatusEl = document.getElementById('display-tax-payment-status');
+  const taxRateEl = document.getElementById('display-tax-rate');
+  const taxAmountEl = document.getElementById('display-tax-amount');
+  
+  if (taxPaymentStatusEl) {
+    const status = formatTaxPaymentStatus(shipment.tax_payment_status);
+    taxPaymentStatusEl.textContent = status;
+  }
+  if (taxRateEl) taxRateEl.textContent = shipment.tax_rate ? `${shipment.tax_rate}%` : 'N/A';
+  if (taxAmountEl) taxAmountEl.textContent = shipment.tax_amount ? `$${shipment.tax_amount}` : 'N/A';
   
   // Update progress bar and steps
   const progressInfo = getProgressInfo(shipment.status);

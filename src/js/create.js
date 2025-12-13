@@ -61,6 +61,11 @@ function collectFormData() {
     clearance_status: getFormValue('clearance-status') || null,
     declaration_number: getFormValue('declaration-number') || null,
     clearance_notes: getFormValue('clearance-notes') || null,
+    
+    // Tax Payment Information
+    tax_payment_status: getFormValue('tax-payment-status') || null,
+    tax_rate: getFormNumberValue('tax-rate'),
+    tax_amount: getFormNumberValue('tax-amount'),
   };
   
   return formData;

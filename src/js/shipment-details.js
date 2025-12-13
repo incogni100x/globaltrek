@@ -72,6 +72,12 @@ function formatClearanceStatus(status) {
     .join(' ');
 }
 
+// Format tax payment status for display
+function formatTaxPaymentStatus(status) {
+  if (!status) return 'N/A';
+  return status.charAt(0).toUpperCase() + status.slice(1);
+}
+
 // Fetch shipment data from database
 async function fetchShipmentData(shipmentId) {
   try {
@@ -247,6 +253,18 @@ function loadShipmentData(shipment) {
   if (clearanceStatusEl) clearanceStatusEl.textContent = formatClearanceStatus(shipment.clearance_status);
   if (declarationNumberEl) declarationNumberEl.textContent = shipment.declaration_number || 'N/A';
   if (clearanceNotesEl) clearanceNotesEl.textContent = shipment.clearance_notes || 'N/A';
+  
+  // Update tax payment information
+  const taxPaymentStatusEl = document.getElementById('tax-payment-status-display');
+  const taxRateEl = document.getElementById('tax-rate-display');
+  const taxAmountEl = document.getElementById('tax-amount-display');
+  
+  if (taxPaymentStatusEl) {
+    const status = formatTaxPaymentStatus(shipment.tax_payment_status);
+    taxPaymentStatusEl.textContent = status;
+  }
+  if (taxRateEl) taxRateEl.textContent = shipment.tax_rate ? `${shipment.tax_rate}%` : 'N/A';
+  if (taxAmountEl) taxAmountEl.textContent = shipment.tax_amount ? `$${shipment.tax_amount}` : 'N/A';
 }
 
 // Load timeline data into the UI
@@ -380,6 +398,15 @@ function populateUpdateModal(shipment) {
   if (clearanceStatus) clearanceStatus.value = shipment.clearance_status || '';
   if (declarationNumber) declarationNumber.value = shipment.declaration_number || '';
   if (clearanceNotes) clearanceNotes.value = shipment.clearance_notes || '';
+  
+  // Tax payment fields
+  const taxPaymentStatus = document.getElementById('update-tax-payment-status');
+  const taxRate = document.getElementById('update-tax-rate');
+  const taxAmount = document.getElementById('update-tax-amount');
+  
+  if (taxPaymentStatus) taxPaymentStatus.value = shipment.tax_payment_status || '';
+  if (taxRate) taxRate.value = shipment.tax_rate || '';
+  if (taxAmount) taxAmount.value = shipment.tax_amount || '';
 }
 
 // Update shipment in database
@@ -485,6 +512,9 @@ async function handleShipmentUpdate(shipmentId, formData) {
       clearance_status: formData.clearance_status || null,
       declaration_number: formData.declaration_number || null,
       clearance_notes: formData.clearance_notes || null,
+      tax_payment_status: formData.tax_payment_status || null,
+      tax_rate: formData.tax_rate ? parseFloat(formData.tax_rate) : null,
+      tax_amount: formData.tax_amount ? parseFloat(formData.tax_amount) : null,
     };
     
     // Add location and notes for timeline if status is being updated
@@ -630,6 +660,11 @@ function setupEventListeners() {
       const declarationNumber = document.getElementById('update-declaration-number');
       const clearanceNotes = document.getElementById('update-clearance-notes');
       
+      // Tax payment fields
+      const taxPaymentStatus = document.getElementById('update-tax-payment-status');
+      const taxRate = document.getElementById('update-tax-rate');
+      const taxAmount = document.getElementById('update-tax-amount');
+      
       if (!statusSelect) return;
       
       // Collect form data
@@ -649,6 +684,9 @@ function setupEventListeners() {
         clearance_status: clearanceStatus ? clearanceStatus.value : '',
         declaration_number: declarationNumber ? declarationNumber.value.trim() : '',
         clearance_notes: clearanceNotes ? clearanceNotes.value.trim() : '',
+        tax_payment_status: taxPaymentStatus ? taxPaymentStatus.value : '',
+        tax_rate: taxRate ? taxRate.value : '',
+        tax_amount: taxAmount ? taxAmount.value : '',
       };
       
       // Disable button and show loading

@@ -361,7 +361,7 @@
             </div>
 
             <!-- Customs Clearance Information -->
-            <div class="bg-white shadow rounded-lg">
+            <div class="bg-white shadow rounded-lg mb-8">
               <div class="px-4 py-5 sm:px-6 border-b border-gray-200">
                 <h3 class="text-lg leading-6 font-medium text-gray-900">Customs Clearance Information</h3>
               </div>
@@ -378,6 +378,29 @@
                   <div>
                     <h4 class="text-sm font-medium text-gray-500">Notes</h4>
                     <p id="clearance-notes-display" class="mt-1 text-sm text-gray-900">N/A</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tax Payment Information -->
+            <div class="bg-white shadow rounded-lg">
+              <div class="px-4 py-5 sm:px-6 border-b border-gray-200">
+                <h3 class="text-lg leading-6 font-medium text-gray-900">Tax Payment Information</h3>
+              </div>
+              <div class="px-4 py-5 sm:p-6">
+                <div class="space-y-4">
+                  <div>
+                    <h4 class="text-sm font-medium text-gray-500">Tax Payment Status</h4>
+                    <p id="tax-payment-status-display" class="mt-1 text-sm text-gray-900">N/A</p>
+                  </div>
+                  <div>
+                    <h4 class="text-sm font-medium text-gray-500">Tax Rate</h4>
+                    <p id="tax-rate-display" class="mt-1 text-sm text-gray-900">N/A</p>
+                  </div>
+                  <div>
+                    <h4 class="text-sm font-medium text-gray-500">Tax Amount</h4>
+                    <p id="tax-amount-display" class="mt-1 text-sm text-gray-900">N/A</p>
                   </div>
                 </div>
               </div>
@@ -599,7 +622,7 @@
               </div>
 
               <!-- Customs Clearance Information Section -->
-              <div>
+              <div class="border-b border-gray-200 pb-4">
                 <h4 class="text-base font-semibold text-gray-900 mb-4">Customs Clearance Information</h4>
                 <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div>
@@ -638,6 +661,54 @@
                       class="mt-1 focus:ring-primary focus:border-primary block w-full shadow-sm sm:text-sm border-gray-300 rounded-md py-2.5 px-3"
                       placeholder="Documentation verified. Awaiting physical inspection clearance."
                     ></textarea>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Tax Payment Information Section -->
+              <div>
+                <h4 class="text-base font-semibold text-gray-900 mb-4">Tax Payment Information</h4>
+                <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  <div>
+                    <label for="update-tax-payment-status" class="block text-sm font-medium text-gray-700">
+                      Tax Payment Status
+                    </label>
+                    <select
+                      id="update-tax-payment-status"
+                      class="mt-1 block w-full pl-3 pr-10 py-2.5 text-base border-gray-300 focus:outline-none focus:ring-primary focus:border-primary sm:text-sm rounded-md"
+                    >
+                      <option value="">Select status</option>
+                      <option value="paid">Paid</option>
+                      <option value="unpaid">Unpaid</option>
+                      <option value="pending">Pending</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="update-tax-rate" class="block text-sm font-medium text-gray-700">
+                      Tax Rate (%)
+                    </label>
+                    <input
+                      type="number"
+                      id="update-tax-rate"
+                      step="0.01"
+                      min="0"
+                      max="100"
+                      class="mt-1 focus:ring-primary focus:border-primary block w-full shadow-sm sm:text-sm border-gray-300 rounded-md py-2.5 px-3"
+                      placeholder="0.00"
+                    />
+                  </div>
+                  <div>
+                    <label for="update-tax-amount" class="block text-sm font-medium text-gray-700">
+                      Tax Amount ($)
+                    </label>
+                    <input
+                      type="number"
+                      id="update-tax-amount"
+                      step="0.01"
+                      min="0"
+                      class="mt-1 focus:ring-primary focus:border-primary block w-full shadow-sm sm:text-sm border-gray-300 rounded-md py-2.5 px-3"
+                      placeholder="0.00"
+                    />
                   </div>
                 </div>
               </div>

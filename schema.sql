@@ -34,6 +34,13 @@ CREATE TYPE clearance_status AS ENUM (
   'rejected'
 );
 
+-- Create tax payment status enum
+CREATE TYPE tax_payment_status AS ENUM (
+  'paid',
+  'unpaid',
+  'pending'
+);
+
 -- Create shipments table
 CREATE TABLE shipments (
   -- Primary Key
@@ -84,7 +91,12 @@ CREATE TABLE shipments (
   -- Customs Clearance Information
   clearance_status clearance_status,
   declaration_number VARCHAR(100),
-  clearance_notes TEXT
+  clearance_notes TEXT,
+  
+  -- Tax Payment Information
+  tax_payment_status tax_payment_status,
+  tax_rate DECIMAL(5, 2),
+  tax_amount DECIMAL(12, 2)
 );
 
 -- Create index on tracking_id for fast lookups
