@@ -548,7 +548,7 @@
   Object.keys(locations).forEach(country => {
     const marker = L.marker(locations[country], { icon: customIcon })
       .addTo(map)
-      .bindPopup(`<strong>${country}</strong><br>Movelinx Operations`);
+      .bindPopup(`<strong>${country}</strong><br>GlobalTrek Express Operations`);
     markers.push({ country, marker, coords: locations[country] });
   });
 
